@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geradilo Muslim Jamea List</title>
+<style>
+    body { font-family: Arial; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+
+    /* Heading container with circular logo */
+    .heading-container {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .heading-container .logo-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 10px auto;
+        border: 3px solid #ff9800;
+    }
+    .heading-container .logo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Orange heading */
+    h2 {
+        display: inline-block;
+        color: #ffffff;
+        background: linear-gradient(90deg, #f57c00, #ff9800);
+        padding: 10px 20px;
+        border-radius: 5px;
+        margin: 0;
+        font-size: 28px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+
+    th { background: linear-gradient(135deg, #3498db, #2980b9); color: white; }
+
+    tr:nth-child(even) { background: #f8f9fa; }
+    tr:hover { background: #e8f4fd; }
+
+    button { padding: 8px 15px; margin: 10px 0; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .add-btn { background: #27ae60; color: white; }
+
+    input, select { width: 100%; box-sizing: border-box; border: none; background: transparent; text-align: center; }
+    input:focus, select:focus { outline: 2px solid #3498db; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Logo and heading -->
+<div class="heading-container">
+    <div class="logo-circle">
+        <img src="mosq.png.JPG" alt="Jamea Logo"> <!-- Replace with your logo path -->
+    </div>
+    <h2>GERADILO MUSLIM JAMEA</h2>
+</div>
+
+<!-- Add student button -->
+<div style="text-align:center;">
+    <button class="add-btn" onclick="addRow()">➕ GALMAA'UUF</button>
+</div>
+
+<!-- Editable student table -->
+<table id="studentTable">
+    <thead>
+        <tr>
+            <th>Lakk</th>
+            <th>Maqaa Guutuu</th>
+            <th>Saala</th>
+            <th>Umrii</th>
+            <th>Lakkoofsa Bilbilaa</th>
+            <th>Sadarkaa Barnootaa</th>
+            <th>Hojii</th> <!-- New column added -->
+            <th>Iddoo Jireenyaa</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        <!-- No student rows initially -->
+    </tbody>
+</table>
+
+<script>
+let students = []; // Start empty
+
+// Generate next ID
+function getNextId() {
+    if(students.length === 0) return 1;
+    return Math.max(...students.map(s => s.id)) + 1;
+}
+
+// Render table
+function renderTable() {
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = '';
+    students.forEach(student => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+            <td>${student.id}</td>
+            <td><input type="text" value="${student.name}" onchange="updateStudent(${student.id}, 'name', this.value)"></td>
+            <td>
+                <select onchange="updateStudent(${student.id}, 'sex', this.value)">
+                    <option value="" ${student.sex===''?'selected':''}>Select</option>
+                    <option value="M" ${student.sex==='M'?'selected':''}>M</option>
+                    <option value="F" ${student.sex==='F'?'selected':''}>F</option>
+                </select>
+            </td>
+            <td><input type="number" value="${student.age}" onchange="updateStudent(${student.id}, 'age', this.value)"></td>
+            <td><input type="text" value="${student.phone}" onchange="updateStudent(${student.id}, 'phone', this.value)"></td>
+            <td><input type="text" value="${student.level}" onchange="updateStudent(${student.id}, 'level', this.value)"></td>
+            <td><input type="text" value="${student.work}" onchange="updateStudent(${student.id}, 'work', this.value)"></td> <!-- Hojii input -->
+            <td><input type="text" value="${student.residence}" onchange="updateStudent(${student.id}, 'residence', this.value)"></td>
+        `;
+    });
+}
+
+// Add new blank student row
+function addRow() {
+    const id = getNextId();
+    const student = {
+        id: id,
+        name: '',
+        sex: '',
+        age: '',
+        phone: '',
+        level: '',
+        work: '',      // Hojii field added
+        residence: ''
+    };
+    students.push(student);
+    renderTable();
+}
+
+// Update student field
+function updateStudent(id, field, value) {
+    const student = students.find(s => s.id === id);
+    if(student) student[field] = value;
+}
+
+// Initial render
+renderTable();
+</script>
+
+</body>
+</html>
